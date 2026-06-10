@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexusChat — Chat Colaborativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ══════════════════════════════════════════ -->
+    <!-- PANTALLA DE BIENVENIDA / LOGIN            -->
+    <!-- ══════════════════════════════════════════ -->
+    <div id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <div class="login-logo">
+          <span class="logo-icon">⬡</span>
+          <span class="logo-text">NexusChat</span>
+        </div>
+        <p class="login-subtitle">Chat colaborativo en tiempo real</p>
+        <div class="login-form">
+          <label for="usernameInput">Tu nombre (opcional)</label>
+          <input
+            id="usernameInput"
+            type="text"
+            placeholder="Se asignará uno automáticamente"
+            maxlength="30"
+            autocomplete="off"
+          />
+          <button id="joinBtn" class="btn-primary">Unirse al chat</button>
+        </div>
+        <p class="login-note">Si dejas el campo vacío, recibirás un nombre como <strong>Usuario_1</strong></p>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- PANTALLA PRINCIPAL DE CHAT               -->
+    <!-- ══════════════════════════════════════════ -->
+    <div id="chatScreen" class="chat-screen hidden">
+
+      <!-- ── SIDEBAR: Lista de usuarios ── -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span class="logo-icon-sm">⬡</span>
+          <span class="sidebar-title">NexusChat</span>
+          <span id="connectionBadge" class="badge badge-connecting">Conectando...</span>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-label">TU PERFIL</div>
+          <div class="my-profile">
+            <div class="avatar" id="myAvatar">U</div>
+            <div class="profile-info">
+              <span id="myUsername" class="my-name">—</span>
+              <button id="renameBtn" class="btn-rename">✏️ Cambiar nombre</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-label">EN LÍNEA <span id="userCount" class="user-count">0</span></div>
+          <ul id="userList" class="user-list"></ul>
+        </div>
+      </aside>
+
+      <!-- ── MAIN: Área de mensajes ── -->
+      <main class="chat-main">
+        <div class="chat-header">
+          <div class="channel-info">
+            <span class="channel-hash">#</span>
+            <span class="channel-name">general</span>
+          </div>
+          <button id="sidebarToggle" class="sidebar-toggle-btn" title="Mostrar/ocultar usuarios">👥</button>
+        </div>
+
+        <!-- Historial de mensajes -->
+        <div id="messagesContainer" class="messages-container">
+          <div class="messages-welcome">
+            <div class="welcome-icon">⬡</div>
+            <h2>Bienvenido a #general</h2>
+            <p>El inicio del chat colaborativo. ¡Di hola!</p>
+          </div>
+        </div>
+
+        <!-- Formulario de envío -->
+        <div class="message-input-area">
+          <div class="input-wrapper">
+            <input
+              id="messageInput"
+              type="text"
+              placeholder="Escribe un mensaje en #general..."
+              maxlength="500"
+              autocomplete="off"
+              disabled
+            />
+            <button id="sendBtn" class="send-btn" disabled title="Enviar mensaje">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+          <div class="char-counter"><span id="charCount">0</span>/500</div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ── Modal: Cambiar nombre ── -->
+    <div id="renameModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h3>Cambiar nombre de usuario</h3>
+        <input id="renameInput" type="text" placeholder="Nuevo nombre..." maxlength="30" />
+        <div class="modal-actions">
+          <button id="cancelRename" class="btn-secondary">Cancelar</button>
+          <button id="confirmRename" class="btn-primary">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/chat.js"></script>
+  </body>
+</html>
